@@ -39,8 +39,8 @@ public final class SleepScare {
         p.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 20, 0, false, false));
         p.addEffect(new MobEffectInstance(MobEffects.DARKNESS, HorrorConfig.SLEEP_SCARE_TICKS + 40, 0, false, false));
 
-        p.playNotifySound(SoundEvents.ENDERMAN_STARE, SoundSource.HOSTILE, 1.0f, 0.5f);
-        p.playNotifySound(SoundEvents.WARDEN_HEARTBEAT, SoundSource.HOSTILE, 1.0f, 1.0f);
+        p.level().playSound(null, p.getX(), p.getY(), p.getZ(), SoundEvents.ENDERMAN_STARE, SoundSource.HOSTILE, 1.0f, 0.5f);
+        p.level().playSound(null, p.getX(), p.getY(), p.getZ(), SoundEvents.WARDEN_HEARTBEAT, SoundSource.HOSTILE, 1.0f, 1.0f);
 
         sendTitle(p, HorrorConfig.SLEEP_TITLE);
     }
@@ -62,7 +62,7 @@ public final class SleepScare {
                 sendTitle(p, GLITCH[idx % GLITCH.length]);
             }
             if (left == HorrorConfig.SLEEP_SCARE_TICKS / 2) {
-                p.playNotifySound(SoundEvents.WARDEN_NEARBY_CLOSEST, SoundSource.HOSTILE, 0.8f, 1.0f);
+                p.level().playSound(null, p.getX(), p.getY(), p.getZ(),SoundEvents.WARDEN_NEARBY_CLOSEST, SoundSource.HOSTILE, 0.8f, 1.0f);
             }
         }
     }
